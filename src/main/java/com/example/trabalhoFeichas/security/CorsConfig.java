@@ -13,11 +13,10 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**") // libera todos os endpoints
-                        .allowedOrigins("http://localhost:3000") // domínio do frontend
+                        .allowedOrigins("*") // domínio do frontend
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*") // ou especifique: "x-csrf-token", "x-internal-key", "Content-Type"
-                        .exposedHeaders("*")
-                        .allowCredentials(true); // permite cookies
+                        .exposedHeaders("*");
             }
         };
     }

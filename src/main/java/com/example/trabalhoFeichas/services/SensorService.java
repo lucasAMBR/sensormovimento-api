@@ -31,7 +31,7 @@ public class SensorService {
 
     public void associateSensorToUser(Long sensorId, Long userId){
         User loggedInUser = authService.findUserById(userId); 
-        Sensor sensor = findSensorById(userId);  
+        Sensor sensor = findSensorById(sensorId);  
 
         loggedInUser.getSensors().add(sensor);
         sensor.getUsers().add(loggedInUser);
